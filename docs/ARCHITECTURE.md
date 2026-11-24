@@ -38,7 +38,7 @@ Kind: app. Stack: npm workspaces monorepo on Node 24 (`>=24`) and TypeScript 5.9
 ## External dependencies and integrations
 
 - **LLM providers (`apps/api/src/providers/`)**: default offline `mock` provider (`ok`, `malformed`, `injection-echo`, `slow` scenarios); optional server-side `gemini` (`generativelanguage.googleapis.com`, `x-goog-api-key` header) and `openai` (`api.openai.com`, `Authorization: Bearer` header) adapters via Node `fetch`.
-- **Synthetic data (`data/`)**: local JSON files (`acme.json`, `globex.json`, `users.json`) loaded at startup and validated with Zod. No database is used in this repository.
+- **Synthetic data (`data/`)**: local JSON files (`acme.json`, `globex.json`, `users.json`) loaded at startup and validated with Zod. No database is used in this repository (see [rls.md](rls.md) for optional database RLS notes).
 - **CI (`.github/workflows/ci.yml`)**: GitHub Actions on `main` and `step-*` branches running Node 24, `npm ci`, `npm run validate`, `npm run check:bundle:ci`, and `npm run check:step` on `main`.
 
 ## Build and runtime
