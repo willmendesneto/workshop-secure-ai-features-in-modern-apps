@@ -20,6 +20,7 @@ below, so keep its three columns and the glob syntax.
 | [features/scripts.md](features/scripts.md)           | Workshop scripts, step checks, bundle scan, attack fixtures, HTTP requests | `scripts/**`, `workshop.json`, `STEP.md`, `fixtures/**`, `requests/**`          |
 | [trust-boundaries.md](trust-boundaries.md)           | Security model, trust boundaries, controls per exercise                    | `apps/api/src/**`, `apps/web/src/**`                                            |
 | [rls.md](rls.md)                                     | Row-Level Security as an optional extra tenant layer (docs only, no DB)    | `apps/api/src/auth/**`, `apps/api/src/data/**`                                  |
+| [before-after.md](before-after.md)                   | Closing summary (`step-1` -> `main`), plus [CHECKLIST.md](../CHECKLIST.md) | `workshop.json`, `CHECKLIST.md`                                                 |
 | [maintainers.md](maintainers.md)                     | Linear branch maintenance (`step-1` -> `main`), restacking, verifying      | `scripts/restack.sh`, `scripts/verify-steps.sh`, `workshop.json`                |
 | [AGENT-SUPPORT.md](AGENT-SUPPORT.md)                 | Multi-tool `.agents/` layout, sync script, and generated instruction files | `AGENTS.md`, `.agents/**`, `scripts/agents-sync.mjs`                            |
 | [decisions/](decisions/README.md)                    | Architecture decision records                                              | `**`                                                                            |
@@ -29,6 +30,7 @@ below, so keep its three columns and the glob syntax.
 
 - [README.md](../README.md#scripts) — workshop overview, quick start, and scripts reference
 - [AGENTS.md](../AGENTS.md) — mandatory workflow, commands, and hard rules
+- [CHECKLIST.md](../CHECKLIST.md) — production security checklist
 
 ## Conventions for this folder
 
