@@ -18,6 +18,7 @@ below, so keep its three columns and the glob syntax.
 | [features/api.md](features/api.md)                   | Express API, auth, tenant isolation, providers, synthetic data             | `apps/api/src/**`, `data/*.json`                                                |
 | [features/web.md](features/web.md)                   | Angular UI, demo login, session storage, safe text rendering               | `apps/web/src/**`, `apps/web/angular.json`, `apps/web/proxy.conf.json`          |
 | [features/scripts.md](features/scripts.md)           | Workshop scripts, step checks, bundle scan, attack fixtures, HTTP requests | `scripts/**`, `workshop.json`, `STEP.md`, `fixtures/**`, `requests/**`          |
+| [trust-boundaries.md](trust-boundaries.md)           | Security model, trust boundaries, controls per exercise                    | `apps/api/src/**`, `apps/web/src/**`                                            |
 | [maintainers.md](maintainers.md)                     | Linear branch maintenance (`step-1` -> `main`), restacking, verifying      | `scripts/restack.sh`, `scripts/verify-steps.sh`, `workshop.json`                |
 | [AGENT-SUPPORT.md](AGENT-SUPPORT.md)                 | Multi-tool `.agents/` layout, sync script, and generated instruction files | `AGENTS.md`, `.agents/**`, `scripts/agents-sync.mjs`                            |
 | [decisions/](decisions/README.md)                    | Architecture decision records                                              | `**`                                                                            |

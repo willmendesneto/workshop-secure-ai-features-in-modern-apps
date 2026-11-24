@@ -77,3 +77,4 @@ None.
 - [ARCHITECTURE](../ARCHITECTURE.md)
 - [API feature doc](api.md)
 - [Contracts API](../api/contracts.md)
+- [Trust boundaries](../trust-boundaries.md)

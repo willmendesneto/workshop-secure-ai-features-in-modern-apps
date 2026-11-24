@@ -91,4 +91,5 @@ Structured audit log emitted on every `/api/assistant` response finish (`method`
 ## Related documentation
 
 - [ARCHITECTURE](../ARCHITECTURE.md)
+- [Trust boundaries](../trust-boundaries.md)
 - [Contracts API](../api/contracts.md)
