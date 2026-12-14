@@ -1,6 +1,6 @@
 ---
 description: TypeScript strictness, boundary validation, typing conventions, and export hygiene.
-globs: ['**/*.ts', '**/*.tsx', '**/*.mts']
+globs: '**/*.ts, **/*.tsx, **/*.mts'
 trigger: glob
 ---
 

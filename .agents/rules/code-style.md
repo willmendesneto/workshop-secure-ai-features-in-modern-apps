@@ -1,6 +1,6 @@
 ---
 description: Code style, formatting, imports, function size, and naming conventions for TypeScript and JavaScript files.
-globs: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.mjs', '**/*.vue']
+globs: '**/*.ts, **/*.tsx, **/*.js, **/*.mjs, **/*.vue'
 trigger: glob
 ---
 

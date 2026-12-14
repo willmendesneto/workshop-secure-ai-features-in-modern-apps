@@ -1,6 +1,6 @@
 ---
 description: Package manager, Node version, npm scripts, dependency hygiene, and CI reproducibility rules.
-globs: ['package.json', 'scripts/**', '.github/workflows/**', '.nvmrc', '*.config.*']
+globs: 'package.json, scripts/**, .github/workflows/**, .nvmrc, *.config.*'
 trigger: glob
 ---
 
