@@ -1,13 +1,35 @@
+<!-- docs-synced-at: c0ae33bc3764 -->
+
 # Docs router
 
-Where things live and what to read before changing them.
+Where things live and what to read before changing them. Agents and docs tooling parse the table
+below, so keep its three columns and the glob syntax.
 
-| Area                     | Paths (globs)                                                                                | Read                                                          |
-| ------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| api                      | `apps/api/src/**` (`app.ts`, `config.ts`, `routes/**`, `auth/**`)                            | [architecture.md](architecture.md), [AGENTS.md](../AGENTS.md) |
-| web                      | `apps/web/src/**`                                                                            | [architecture.md](architecture.md)                            |
-| contracts                | `packages/contracts/src/index.ts`                                                            | Zod schemas shared by api and web                             |
-| providers                | `apps/api/src/providers/**`, `apps/api/src/routes/fake-provider.ts`                          | [architecture.md](architecture.md#providers)                  |
-| data                     | `data/*.json`, `apps/api/src/data/**`                                                        | Synthetic, fictional data only                                |
-| scripts/workshop tooling | `scripts/*.mjs`, `workshop.json`, `STEP.md`, `requests/*.http`                               | [README.md](../README.md#scripts)                             |
-| tests                    | `apps/api/test/**/*.spec.ts`, `apps/api/test/steps/*.check.ts`, `packages/contracts/test/**` | [AGENTS.md](../AGENTS.md#hard-rules)                          |
+## If you change X, read Y
+
+| Doc                                                  | Covers                                                                     | Paths                                                                           |
+| ---------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [ARCHITECTURE.md](ARCHITECTURE.md)                   | Modules, boundaries, data flow, providers                                  | `packages/contracts/src/**`, `apps/api/src/**`, `apps/web/src/**`, `scripts/**` |
+| [DEVELOPMENT-STANDARDS.md](DEVELOPMENT-STANDARDS.md) | Language, formatting, ESLint security rules, errors, logging               | `packages/contracts/src/**`, `apps/api/src/**`, `apps/web/src/**`, `scripts/**` |
+| [TESTING-GUIDE.md](TESTING-GUIDE.md)                 | Offline Vitest/Supertest runners, fixtures, step checks                    | `packages/contracts/test/**`, `apps/api/test/**`                                |
+| [CODE-REVIEW-STANDARDS.md](CODE-REVIEW-STANDARDS.md) | Review lenses, severity ladder, known failure modes                        | `**`                                                                            |
+| [TROUBLESHOOTING.md](TROUBLESHOOTING.md)             | Node 24, workspace builds, bundle scan, CI gates                           | `package.json`, `.nvmrc`, `**/*.config.*`                                       |
+| [api/contracts.md](api/contracts.md)                 | Shared Zod schemas and types (`@workshop/contracts`)                       | `packages/contracts/src/**`                                                     |
+| [features/api.md](features/api.md)                   | Express API, auth, tenant isolation, providers, synthetic data             | `apps/api/src/**`, `data/*.json`                                                |
+| [features/web.md](features/web.md)                   | Angular UI, demo login, session storage, safe text rendering               | `apps/web/src/**`, `apps/web/angular.json`, `apps/web/proxy.conf.json`          |
+| [features/scripts.md](features/scripts.md)           | Workshop scripts, step checks, bundle scan, attack fixtures, HTTP requests | `scripts/**`, `workshop.json`, `STEP.md`, `fixtures/**`, `requests/**`          |
+| [maintainers.md](maintainers.md)                     | Linear branch maintenance (`step-1` -> `main`), restacking, verifying      | `scripts/restack.sh`, `scripts/verify-steps.sh`, `workshop.json`                |
+| [AGENT-SUPPORT.md](AGENT-SUPPORT.md)                 | Multi-tool `.agents/` layout, sync script, and generated instruction files | `AGENTS.md`, `.agents/**`, `scripts/agents-sync.mjs`                            |
+| [decisions/](decisions/README.md)                    | Architecture decision records                                              | `**`                                                                            |
+| [specs/](specs/README.md)                            | Feature specs in progress                                                  | `**`                                                                            |
+
+## Additional workshop references
+
+- [README.md](../README.md#scripts) — workshop overview, quick start, and scripts reference
+- [AGENTS.md](../AGENTS.md) — mandatory workflow, commands, and hard rules
+
+## Conventions for this folder
+
+- One topic per file, UPPER-KEBAB-CASE names for core guides, H1 is the title, first paragraph says when to read it.
+- Generated docs start with a `docs-synced-at` marker so tooling can detect drift against the code.
+- Update docs in the same PR as the code they describe.

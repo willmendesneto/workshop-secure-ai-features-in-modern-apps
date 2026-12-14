@@ -134,4 +134,12 @@ export default defineConfig(
       'no-new-func': 'error',
     },
   },
+  // Synced agent tooling script: TOML control-char escaping and optional manifest parse.
+  {
+    files: ['scripts/agents-sync.mjs'],
+    rules: {
+      'no-control-regex': 'off',
+      'no-empty': 'off',
+    },
+  },
 );

@@ -1,36 +1,78 @@
-# AGENTS.md
+<!-- docs-synced-at: c0ae33bc3764 -->
 
-Guide for AI coding agents and maintainers of this workshop repo.
+# Agent instructions (secure-ai-workshop)
 
-## Purpose
-
-A 60-minute workshop: "Secure AI Features in Modern Apps". A small AI feature that works in the
-demo and is insecure in production. Attendees fix it in four exercises (A–D), one branch each.
+Instructions for every coding agent and for humans working in this repository. The `docs/` folder is
+the source of truth for architecture and conventions; this file tells you when to read what.
 
 ## Commands
 
-| Command                | What it does                                                  |
-| ---------------------- | ------------------------------------------------------------- |
-| `npm run dev`          | contracts watch + API on :3000 + UI on :4200                  |
-| `npm run validate`     | format check, lint, typecheck, test, build (CI runs this)     |
-| `npm test`             | offline unit and HTTP tests (Vitest + supertest)              |
-| `npm run check:step`   | "Done when" checks for the current exercise (`workshop.json`) |
-| `npm run check:bundle` | builds the web app and fails if a key-like string is in it    |
+| Task                 | Command                   |
+| -------------------- | ------------------------- |
+| Format check         | `npm run format:check`    |
+| Lint                 | `npm run lint`            |
+| Type check           | `npm run typecheck`       |
+| Unit tests           | `npm run test`            |
+| Build                | `npm run build`           |
+| Bundle key scan      | `npm run check:bundle:ci` |
+| Workshop step checks | `npm run check:step`      |
+| Install              | `npm ci`                  |
+| Run locally          | `npm run dev`             |
+| Sync agent files     | `npm run agents:sync`     |
+| Check agent files    | `npm run agents:check`    |
 
-## Hard rules
+Node 24 from .nvmrc (engines: >=24). Package manager: npm.
 
-- **Branches are linear:** `step-1` → `step-2` → `step-3` → `step-4` → `main`. Fix on the
-  earliest branch that has the problem, then restack the later ones (see
-  [docs/maintainers.md](docs/maintainers.md)). Never fix only on `main`.
-- **Every intentional flaw has a marker:** `// WORKSHOP(X): <hint>` (or `<!-- WORKSHOP(X): ... -->`
-  in templates), `X` = `A|B|C|D`. Solving an exercise removes its markers.
-- **Never commit real keys.** Fake keys use the `wsk_demo_` prefix only. No `.env` in git.
-- **Only `apps/api/src/config.ts` reads `process.env`** (ESLint enforces it).
-- **Tests are offline** and never assert model wording: use the mock provider, assert on status
-  codes, schemas and prompts. `fetch` throws in tests (`apps/api/test/setup.ts`).
-- **No `innerHTML`** and no `bypassSecurityTrust*` in the web app. Render model output with `{{ }}`.
-- No `any`, no `eval`, no `child_process` in the API, no `console` in the API (use `logger`).
+## Mandatory for every change to application code
 
-## Where things live
+| Step           | Requirement                                                                                                                                                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Before coding  | Read [docs/README.md](docs/README.md) and open every doc its table maps to the paths you will touch. Read the matching `docs/features/*` entry when the area is product-specific. State which docs you read.                     |
+| While coding   | Keep the change atomic: no drive-by refactors, no unrelated files. Handle unhappy paths for every new external call. Tests first for behaviour changes; match the conventions in [docs/TESTING-GUIDE.md](docs/TESTING-GUIDE.md). |
+| Before handoff | Run the commands above in order and fix failures; never hand off with a red gate. Update support files in the same PR (below). Summarise what was verified and how.                                                              |
 
-See [docs/README.md](docs/README.md) for the area → paths → docs router.
+## Support files travel with the code
+
+A change that makes a doc, rule or template wrong or incomplete fixes it in the same PR. Check
+`docs/README.md`'s table for the docs that cover the paths you changed. When nothing needs an update,
+say so explicitly in the PR description: `Support files: no update needed`.
+
+## Path to doc routing
+
+See the table in [docs/README.md](docs/README.md). Add a row whenever a new area gets a doc.
+
+## Git
+
+- Branch from `main`; name branches `feat/<slug> (workshop step fixes start on earliest step-1..step-4 and restack onto main)`.
+- Commit only when asked. Never force-push shared branches. Small, reviewable PRs.
+- Never commit secrets or `.env*` files. Reference where a secret lives, not its value.
+
+## Documentation rules
+
+- Feature behaviour lives in `docs/features/` and shared contracts in `docs/api/`, updated in the same PR as the code.
+- Architectural decisions that change a boundary get an ADR in `docs/decisions/`.
+- Edit `.agents/` and `AGENTS.md` (outside the rules index markers), then run `npm run agents:sync`; never edit generated tool files directly (see [docs/AGENT-SUPPORT.md](docs/AGENT-SUPPORT.md)).
+- Keep this file under 200 lines; move detail into `docs/`.
+
+## Workshop hard rules
+
+- **Branches are linear:** `step-1` -> `step-2` -> `step-3` -> `step-4` -> `main`. Fix on the earliest affected branch and restack later branches with `scripts/restack.sh` (see [docs/maintainers.md](docs/maintainers.md)). Never fix only on `main`.
+- **`main` is the green answer key:** all exercises solved, no `WORKSHOP(` markers, `npm run validate`, `npm run check:bundle:ci`, and `npm run check:step` (step 5 runs A–D) pass.
+- **Never commit real keys or `.env` files.** Demo keys use the `wsk_demo_` prefix only.
+- **Only `apps/api/src/config.ts` reads `process.env`** (enforced by ESLint).
+- **Tests run offline** (`apps/api/test/setup.ts` makes `fetch` throw): use the mock provider and assert on status codes, schemas, and prompts.
+- **No `[innerHTML]` and no `bypassSecurityTrust*`** in `apps/web` (enforced by ESLint); render model output with `{{ }}`.
+- **Tenant scope comes from the verified session** (`sessionUser(res)`); call `assertCanRead` (`apps/api/src/auth/authorize.ts`) before reading tenant data.
+- **Security lint baseline:** no `any`, no `eval`/`new Function`, no `child_process` in `apps/api`, and no `console` in `apps/api` (use `logger`).
+
+<!-- prettier-ignore-start -->
+<!-- agents-sync:rules-index:start -->
+<!-- Generated by `node scripts/agents-sync.mjs` from .agents/rules. Edit the source. -->
+
+## Rules
+
+- [code-style](.agents/rules/code-style.md) (files matching `**/*.ts`, `**/*.tsx`, `**/*.js`, `**/*.mjs`, `**/*.vue`): Code style, formatting, imports, function size, and naming conventions for TypeScript and JavaScript files.
+- [scripts-and-ci](.agents/rules/scripts-and-ci.md) (files matching `package.json`, `scripts/**`, `.github/workflows/**`, `.nvmrc`, `*.config.*`): Package manager, Node version, npm scripts, dependency hygiene, and CI reproducibility rules.
+- [typescript](.agents/rules/typescript.md) (files matching `**/*.ts`, `**/*.tsx`, `**/*.mts`): TypeScript strictness, boundary validation, typing conventions, and export hygiene.
+<!-- agents-sync:rules-index:end -->
+<!-- prettier-ignore-end -->
